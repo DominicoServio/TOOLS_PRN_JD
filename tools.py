@@ -11,7 +11,14 @@ uploaded_file = st.file_uploader(
 
 if uploaded_file:
 
-    jd = pd.read_csv(uploaded_file)
+    jd = pd.read_csv(
+        uploaded_file,
+        sep=None,
+        engine='python'
+    )
+
+# Normalize column names
+jd.columns = jd.columns.str.strip()
 
     col_mapping = {
         'TUJUAN JABATAN': 'JD1',
