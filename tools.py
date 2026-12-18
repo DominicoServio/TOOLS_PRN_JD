@@ -17,9 +17,6 @@ if uploaded_file:
         engine='python'
     )
 
-# Normalize column names
-jd.columns = jd.columns.str.strip()
-
     col_mapping = {
         'TUJUAN JABATAN': 'JD1',
         'TANGGUNG JAWAB UTAMA ': 'JD2',
